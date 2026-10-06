@@ -1,7 +1,7 @@
 .main
 {
     width: 99vw;
-    height: 70vh;
+    height: 65vh;
     display: grid;
     grid-template-areas:
     "space-l title space-r"
@@ -9,7 +9,7 @@
     "space-l space  space-r";
    
     grid-template-columns: 1fr 1.7fr 1fr;
-    grid-template-rows: 0.8fr 0.8fr 0.2fr;
+    grid-template-rows: 1.7fr 0.8fr 0.2fr;
     /* row-gap: 1rem; */
     background-color: var(--bg-primary);
     /* border: 2px solid red; */
@@ -24,11 +24,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
+    font-size:clamp(0.8rem, 1.7vw, 1rem) ;
 }
 #colorCheck{
     /* color:deepskyblue */
-    color:aqua
+    /* color:aqua */
 
 }
 .duration
@@ -47,20 +47,26 @@
     "space-l roleDescription space-r"
     "space-l space1 space-r"
     ;
-    grid-template-columns: 0.5fr 3.5fr 0.5fr;
-    grid-template-rows: 0.1fr 0.3fr 0.2fr 1fr 0.1fr;
+    grid-template-columns: 0.2fr 3.5fr 0.2fr;
+    grid-template-rows: 0.1fr 0.3fr 0.2fr 1fr 0.17fr;
     box-sizing: border-box;
+    border-radius: 10px;
+    /* border: 2px solid red; */
 }
 .role{
     grid-area: role;
     /* border: 2px solid white; */
+    color: var(--text-heading);
     display: flex;
     align-items: center;
     justify-self: center;
+    font-size:clamp(0.8rem, 1.7vw, 1rem) ;
 }
 .companyName1
 {
     grid-area: companyName1;
+    /* border: 2px solid yellow; */
+    font-size:clamp(0.8rem, 1.3vw, 1.2rem) ;
 }
 .companyName1 p b{
     color: var(--highlight-color);
@@ -71,30 +77,160 @@
     color: var( --text-primary);
     font-size: 17px;
     font-family: 'Times New Roman', Times, serif;
+    /* border: 2px solid red; */
+    font-size:clamp(0.8rem, 1.1vw, 1.3rem) ;
 }
 li::marker
 {
     color: var(--headerNameSpan);
 }
 
- @media screen and (max-width:1250px)  {
-.main
+/* =========================================================
+   TABLET
+   769px - 1024px
+========================================================= */
+
+@media screen and (max-width: 1024px) {
+    .main
+    {
+        /* background-color: aquamarine; */
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-areas:
+        "space-1 title space-2"
+        "space-1 exp1   space-2";
+        grid-template-columns: 0.3fr 0.6fr 0.3fr;
+        grid-template-rows: 0.49fr 1fr;
+        /* border: 2px solid red; */
+    }
+    .title{
+        grid-area: title;
+        font-size:clamp(0.8rem, 1.5vw, 1rem) ;
+        /* border: 2px solid red; */
+    }
+    .experience1
+    {
+        grid-template-rows:exp1 ;
+    }
+    .role
+    {
+         font-size:clamp(0.8rem, 1vw, 1rem) ;
+    }
+    .companyName1
+     {
+         
+         /* border: 2px solid yellow; */
+         font-size:clamp(0.68rem, 1.3vw, 1.2rem) ;
+     }
+     .roleDescription
 {
-    width: 100%;
-    height:100%;
-    display: grid;
-    grid-template-areas:
-    "space-l title space-r"
-    "space-l exp1  space-r"
-    "space-l space  space-r";
-    
-   
-    grid-template-columns: 1fr 1.7fr 1fr;
-    grid-template-rows: 0.5fr 0.8fr 0.2fr;
-    /* row-gap: 1rem; */
-    background-color: var(--bg-primary);
-    /* border: 2px solid red; */
-    box-sizing: border-box;
-    /* overflow: scroll; */
+    font-size:clamp(0.6rem, 1.1vw, 1.3rem) ;
 }
+}
+/* =========================================================
+   MOBILE
+   <= 768px
+========================================================= */
+
+@media screen and (max-width: 768px) {
+    .main
+    {
+        /* background-color: rgb(255, 127, 191); */
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-areas:
+        "space-1 title space-2"
+        "space-1 exp1   space-2";
+        grid-template-columns: 0.3fr 0.6fr 0.3fr;
+        grid-template-rows: 0.49fr 1fr;
+         /* border: 2px solid red; */
+    }
+     .title{
+        grid-area: title;
+        font-size:clamp(0.7rem, 1.5vw, 1rem) ;
+        /* border: 2px solid red; */
+    }
+    .experience1
+    {
+        grid-template-rows:exp1 ;
+    }
+    .role
+    {
+         font-size:clamp(0.7rem, 1vw, 1rem) ;
+    }
+    .companyName1
+     {
+         
+         /* border: 2px solid yellow; */
+         font-size:clamp(0.5rem, 1.3vw, 1.2rem) ;
+     }
+     .roleDescription
+{
+    font-size:clamp(0.58rem, 1.1vw, 1.3rem) ;
+}
+}
+/* =========================================================
+   SMALL MOBILE
+   <= 480px
+========================================================= */
+
+@media screen and (max-width: 510px) {
+    .main
+    {
+        /* background-color:yellow; */
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-areas:
+        "space-1 title space-2"
+        "space-1 exp1   space-2";
+        grid-template-columns: 0.3fr 0.8fr 0.3fr;
+        grid-template-rows: 0.49fr 1fr;
+    }
+      .title{
+        grid-area: title;
+        font-size:clamp(0.55rem, 1.5vw, 2rem) ;
+        /* border: 2px solid red; */
+    }
+    .experience1
+    {
+        grid-template-rows:exp1 ;
+    }
+    .role
+    {
+         font-size:clamp(0.5rem, 1vw, 1rem) ;
+    }
+    .companyName1
+     {
+         
+         /* border: 2px solid yellow; */
+         font-size:clamp(0.36rem, 1.3vw, 1.2rem) ;
+     }
+     .roleDescription
+    {
+        font-size:clamp(0.5rem, 1.1vw, 1.3rem) ;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   <= 360px
+========================================================= */
+
+@media screen and (max-width: 360px) {
+     .main
+    {
+        /* background-color:blue; */
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-areas:
+        "space-1 title space-2"
+        "space-1 exp1   space-2";
+        grid-template-columns: 0.3fr 1.7fr 0.3fr;
+        grid-template-rows: 0.49fr 1fr;
+    }
 }

@@ -73,6 +73,11 @@ let Technologies = () => {
                 <img src="https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/mysql/mysql-original.svg" alt="MYSQL" title='MYSQL' />
               </div>
             </div>
+             <div id={style.postgres} class={style.hexagon_container}>
+              <div class={style.hexagon}>
+                <img src="https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/mysql/mysql-original.svg" alt="MYSQL" title='MYSQL' />
+              </div>
+            </div>
          </div>
          <div class={style.tools   }>
            <div class={style.title}>

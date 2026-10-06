@@ -39,14 +39,14 @@
 }
 
 .aboutpic img {
-  width: min(200px, 80%);
+  width: min(150px, 80%);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   object-fit: cover;
 }
 
 .aboutpic img:hover {
-  transform: scale(1.05);
+  transform: scale(1.02);
   box-shadow: 0px 0px 3px 2px blueviolet, 0px 0px 3px 2px blueviolet;
 }
 
@@ -116,7 +116,7 @@ b {
 }
 
 /* Responsive Styles */
-@media (max-width: 968px) {
+@media (max-width: 768px) {
   .about {
     height: auto;
   }

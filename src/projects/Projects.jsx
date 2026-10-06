@@ -33,14 +33,11 @@ let Projects =()=>
             <div class={style.projectDescription}>
               <p>A full-stack catering booking platform designed to connect customers with catering service providers for family events and celebrations in Hyderabad, making it easier to discover, compare, and book catering services.</p>
               </div> 
-             <div class={style.projectTechnologies}>
-                <div class={style.React}>  <img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/react/react-original.svg" alt="REACT.JS" title='REACT.JS' /></div>
+             <div class={style.cateringTechnologies}>
+                {/* <div class={style.React}>  <img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/react/react-original.svg" alt="REACT.JS" title='REACT.JS' /></div>
                 <div class={style.java}><img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/java/java-original.svg" alt="JAVA" title='JAVA' /></div>
                 <div class={style.spring}> <img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/spring/spring-original.svg" alt="SPRING BOOT" title='SPRING BOOT' /></div>
-                <div class={style.gemeni}> 
-                  {/* <img src="https://static.vecteezy.com/system/resources/previews/055/687/065/non_2x/gemini-google-icon-symbol-logo-free-png.png" alt="gemini Api" title="GEMENI API" /> */}
-                  </div>
-                <div class={style.sql}> <img src="https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/mysql/mysql-original.svg" alt="MYSQL" title='MYSQL' /></div>
+                <div class={style.sql}> <img src="https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/mysql/mysql-original.svg" alt="MYSQL" title='MYSQL' /></div> */}
              </div>
             <div class={style.projectFeatures}>
                 <div>
@@ -89,11 +86,11 @@ let Projects =()=>
               <p>An AI-powered student assistant built with React.js and Spring Boot, integrated with the Gemini API to help students understand concepts, ask questions, and get real-time assistance — including image-based queries.</p>
               </div> 
              <div class={style.projectTechnologies}>
-                <div class={style.React}>  <img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/react/react-original.svg" alt="REACT.JS" title='REACT.JS' /></div>
+                {/* <div class={style.React}>  <img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/react/react-original.svg" alt="REACT.JS" title='REACT.JS' /></div>
                 <div class={style.java}><img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/java/java-original.svg" alt="JAVA" title='JAVA' /></div>
                 <div class={style.spring}> <img src="	https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/spring/spring-original.svg" alt="SPRING BOOT" title='SPRING BOOT' /></div>
                 <div class={style.gemeni}> <img src="https://static.vecteezy.com/system/resources/previews/055/687/065/non_2x/gemini-google-icon-symbol-logo-free-png.png" alt="gemini Api" title="GEMENI API" /></div>
-                <div class={style.sql}> <img src="https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/mysql/mysql-original.svg" alt="MYSQL" title='MYSQL' /></div>
+                <div class={style.sql}> <img src="https://cdn.jsdelivr.net/npm/devicon@2.15.1/icons/mysql/mysql-original.svg" alt="MYSQL" title='MYSQL' /></div> */}
              </div>
             <div class={style.projectFeatures}>
                 <div>

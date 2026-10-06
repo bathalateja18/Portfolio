@@ -33,7 +33,7 @@ const App = () => {
       <div id='About'><About /></div>
       <div id='Technologies'><Technologies /></div>
       <div id='prefossionExperience'><PrefessionalExperience /></div>
-      <div id='Projects'><Projects /></div>
+      {/* <div id='Projects'><Projects /></div> */}
       <div id='Resume'><Resume /></div>
       <div id='Contact'><Contact /></div>
       <div id='Footer'><Footer /></div>

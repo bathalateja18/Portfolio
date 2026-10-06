@@ -15,7 +15,7 @@
         "space-l space1  space2   space3   space-r"
         ;
     /* 5 matching column tracks: left margin, 3 equal content columns, right margin */
-    grid-template-columns: 0.5fr 1fr 1fr 1fr 0.5fr; 
+    grid-template-columns: 0.5fr 0.6fr 0.6fr 0.6fr 0.5fr; 
     grid-template-rows: 0.5fr 2fr 2fr 0.2fr;
     gap: 20px;
     background-color: var(--bg-primary);
@@ -31,9 +31,10 @@
     align-items: center;
     justify-content: center;
 }
-.technologies h1,h2
+.technologies h1 
 {
     color:var(--text-heading);
+    font-size: clamp(1.5rem, 2vw, 2.5rem); 
 }
 
 .frontEnd {
@@ -42,16 +43,15 @@
     display: grid;
     grid-template-areas: 
     "title title title "
-    "space space1 space2 "
     "space html css "
     "space js react " 
-    "space space-l space-r" 
-    ;
-    grid-template-columns: 0.2fr 1fr 1fr;
-    grid-template-rows: 1fr 0.5fr 2fr 2fr ;
    
+    ;
+    grid-template-columns: 0.3fr 1fr 1fr;
+    grid-template-rows: 1fr 2fr 2fr ;
     background-color: var( --bg-cardPrimary);
-    border-radius: 10px;    
+    border-radius: 10px;
+    
 }  
 .title
 {
@@ -60,15 +60,18 @@
     display: flex;
     justify-content:center;
     align-items: center;
-     /* border: 2px solid teal; */
+     border: 2px solid teal;
+    
+      /* font-size: clamp(1.5rem, 2vw, 2.5rem);  */
 }
 .title h2{
     color:var(--text-heading) ;
   font-family: sans-serif;
   font-weight: 600; 
-  size: 20px;
+ font-size: clamp(1rem, 1.5vw, 2rem); 
   padding-bottom: 1rem;
  border-bottom: 2px solid goldenrod;
+
 }
 #html
 {
@@ -93,14 +96,13 @@
     grid-template-areas: 
     "title  title title "
     "space java spring"
-    "space space-r space-l "
     ;
     grid-template-columns: 0.3fr 1fr 1fr;
-    grid-template-rows: 1fr 2fr 2fr ;
+    grid-template-rows: 1fr 2fr 1.3fr ;
     /* box-shadow: 0px 0px 5px 2px  rgb(250,250,250); */
     background-color:var( --bg-cardPrimary);
     border-radius: 10px;
-    row-gap: 2rem;
+
 }
 #java
 {
@@ -118,16 +120,21 @@
     display: grid;
     grid-template-areas: 
      "title  title title "
-    "space space1 space2 "
-    "space mysql space-l "
+ 
+    "space mysql postgres "
     "space space-r space-l ";
      grid-template-columns: 0.3fr 1fr 1fr;
-    grid-template-rows: 1fr 0.5fr 2fr 2fr ;
+    grid-template-rows: 1fr  2fr 2fr ;
     border-radius: 10px;
+   
 } 
 #mysql
 {
     grid-area:mysql ;
+}
+#postgres
+{
+    grid-area: postgres;
 }
 
 .tools {
@@ -143,6 +150,7 @@
      grid-template-columns: 0.3fr 1fr 1fr;
     grid-template-rows: 1fr 0.3fr 2fr 2fr ;
     border-radius: 10px;
+    
 
 }
 #git
@@ -155,8 +163,8 @@
 }
 
 .hexagon_container {
-  width: 100px;
-  height: 115px;
+  width: 80px;
+  height: 85px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -209,23 +217,68 @@
         .technologies
         {
             grid-area:tech ;
+            
            
         }
         .frontEnd
         {
             grid-area: front_end ;
+             gap: 20px;
+             padding-bottom: 5%;
+             padding-right: 10%;
         }
         .backEnd
         {
             grid-area:back_end ;
+             gap: 20px;
+             padding-bottom: 5%;
+             padding-right: 10%;
         }
         .database
         {
             grid-area: data_base ;
+             gap: 20px;
+             padding-bottom: 5%;
+             padding-right: 10%;
         }
         .tools
         {
             grid-area: tools;
+             gap: 20px;
+             padding-bottom: 5%;
+             padding-right: 10%;
         }
+
+        
+.hexagon_container {
+  width: 70px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Optional gradient background / shadow styling */
+  background: linear-gradient(135deg,var( --bg-hexGonBg1),var( --bg-hexGonBg2));
+  /* Hexagonal clipping path */
+  clip-path: polygon(
+    50% 0%, 
+    100% 25%, 
+    100% 75%, 
+    50% 100%, 
+    0% 75%, 
+    0% 25%
+  );
+  transition: transform 0.3s ease;
+}
+
+.hexagon_container:hover {
+  transform: scale(1.05);
+}
+
+.hexagon img {
+  width: 30px;
+  height: 30px;
+}
+
+
         
     }
