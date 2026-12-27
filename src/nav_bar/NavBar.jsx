@@ -1,49 +1,51 @@
+import React, { useState } from 'react';
+import { MoonFilled, SunFilled, MenuOutlined, CloseOutlined } from '@ant-design/icons';
+import styles from './navbar.module.css';
+import { useTheme } from '../ContextApi';
 
+const navigation = [
+  ['About', 'About'],
+  ['Skills', 'Technologies'],
+  ['Experience', 'prefossionExperience'],
+  ['Projects', 'Projects'],
+  ['Resume', 'Resume'],
+  ['Contact', 'Contact'],
+];
 
-import React from 'react'
-import { MoonFilled, SunFilled } from '@ant-design/icons'
-import styles from './navbar.module.css'
-import { useTheme } from '../ContextApi'
-
-const NavBar = () => {
+export default function NavBar() {
   const { theme, toggleTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleScroll = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMenuOpen(false);
   };
 
   return (
-    <>
-      <div id={styles.nav} style={{ backgroundColor: 'var(--bg)' }}>
-        <div id={styles.logo}>
-          <h1>[<small>BT</small>]</h1>
-        </div>
+    <header className={styles.nav} id="site-navigation">
+      <button className={styles.logo} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
+        <span>[</span><strong>BT</strong><span>]</span>
+      </button>
 
-        <div id={styles.links}>
-          <ul type='none'>
-            <li><button onClick={() => handleScroll('About')}>About</button></li>
-            <li><button onClick={() => handleScroll('Technologies')}>Skills</button></li>
-            <li><button onClick={() => handleScroll('prefossionExperience')}>Experience</button></li>
-            <li><button onClick={() => handleScroll('Projects')}>Projects</button></li>
-            <li><button onClick={() => handleScroll('Resume')}>Resume</button></li>
-            <li><button onClick={() => handleScroll('Contact')}>Contact</button></li>
-          </ul>
-        </div>
+      <nav className={`${styles.links} ${menuOpen ? styles.open : ''}`} aria-label="Main navigation">
+        {navigation.map(([label, id]) => (
+          <button key={id} onClick={() => handleScroll(id)}>{label}</button>
+        ))}
+      </nav>
 
-        <div id={styles.icons} onClick={toggleTheme}>
-          {theme === 'light' ? (
-            <SunFilled style={{ color: 'gold' }} />
-          ) : (
-            <MoonFilled style={{ color: 'gold' }} />
-          )}
-        </div>
+      <div className={styles.actions}>
+        <button className={styles.themeToggle} onClick={toggleTheme} aria-label="Toggle color theme">
+          {theme === 'light' ? <SunFilled /> : <MoonFilled />}
+        </button>
+        <button
+          className={styles.menuToggle}
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <CloseOutlined /> : <MenuOutlined />}
+        </button>
       </div>
-    </>
+    </header>
   );
-};
-
-export default NavBar;
-
+}

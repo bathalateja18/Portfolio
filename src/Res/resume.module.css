@@ -1,186 +1,29 @@
-.Resume
-{
-    width: 99vw;
-    height: 30vh;
-    /* border: 2px solid magenta; */
-    background-color: var( --bg-primary);
-    display: grid;
-
-    grid-template-areas: 
-    "space-l title title title title space-r"
-    "space-l view  spaceA spaceB download space-r";
-    grid-template-columns: 1fr 1fr 0fr 0fr 1fr 1fr;
-    grid-template-rows: 0.7fr 1fr;
-    
+.Resume {
+  width: 100%;
+  padding: 2.75rem 1rem 3.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--bg-primary);
 }
-.title
-{
-    /* border: 2px solid turquoise; */
-    grid-area:title ;
-    display: flex;
-    align-items: end;
-    justify-content: center;
-    color: var(--text-heading);
-    font-size:clamp(0.8rem, 1.7vw, 1rem) ;
+.title { flex-basis: 100%; margin-bottom: 0.75rem; color: var(--text-heading); text-align: center; font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+.view, .download { display: flex; align-items: center; justify-content: center; }
+.btn_border_reveal {
+  min-height: 46px;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 9px;
+  background: var(--button-bg);
+  color: #fff;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 600;
+  cursor: pointer;
 }
-.view
-{
-    /* border: 2px solid turquoise; */
-    grid-area:view ;
-    display: flex;
-    align-items: center;
-    justify-content: end;
-}
-.download
-{
-    /* border: 2px solid turquoise; */
-    grid-area:download ;
-    display: flex;
-    align-items: center;
-    justify-content: start;
-}
-/* 3. Border Reveal */
-.btn_border_reveal{
-    background-color:var(--button-bg);
-    color: white;
-    font-size: 20px;
-    padding: 10px 20px;
-    margin: 0px 10px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-}
-.btn_border_reveal:active{
-     transform: scale(0.98);
-    box-shadow: 0px 0px 3px 2px white, 0px 0px 3px 2px inset white;
-}
-/* =========================================================
-   TABLET
-   769px - 1024px
-========================================================= */
-
-@media screen and (max-width: 1024px)
-{
-    .Resume
-    {
-       
-        width: 100%;
-        height:100%;
-        display: grid;
-
-    grid-template-areas: 
-    "space-l title title title title space-r"
-    "space-l view  spaceA spaceB download space-r"
-    /* "space-l space  spaceA spaceB space-e space-r" */
-    ;
-    grid-template-columns: 0.5fr 1fr 0fr 0fr 1fr 0.5fr;
-    grid-template-rows: 0.3fr 0.5fr;
-    /* border: 2px solid red; */
-    }
-    .title
-    {
-        font-size:clamp(0.8rem, 1.5vw, 1rem) ;
-        /* border: 2px solid white; */
-    }
-    .btn_border_reveal
-    {
-         font-size:clamp(0.8rem, 1vw, 1rem) ;
-    }
-}
-
-/* =========================================================
-   MOBILE
-   <= 768px
-========================================================= */
-
-@media screen and (max-width: 768px) 
-{
-     .Resume
-    {
-     height: 100%;
-    display: grid;
-    /* background-color: blueviolet; */
-    grid-template-areas: 
-    "space-l  title    space-r"
-    "space-l  gap      space-r"
-    "space-l  view     space-r"
-    "space-l  space-m  space-r"
-    "space-l  download space-r"
-    "space-l  space    space-r"
-    
-    ;
-    grid-template-columns: 0.5fr 1fr 0.5fr;
-    grid-template-rows: 0.3fr 0.5fr 1fr 0.5fr 1fr 0.5fr;
-    }
-     .title
-    {
-         font-size:clamp(0.7rem, 1.5vw, 1rem) ;
-         /* border: 2px solid yellow; */
-    }
-    .btn_border_reveal
-    {
-        font-size:clamp(0.65rem, 2vw, 1rem) ;
-        width: fit-content;
-    }
-    .download,.view
-    {
-        /* border: 2px solid red; */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-}
-
-/* =========================================================
-   SMALL MOBILE
-   <= 480px
-========================================================= */
-
-@media screen and (max-width: 510px)
-{
-     .Resume
-    {
-     /* background-color: brown; */
-         height: 100%;
-          display: grid;
-    /* background-color: blueviolet; */
-    grid-template-areas: 
-    "space-l  title    space-r"
-    "space-l  gap      space-r"
-    "space-l  view     space-r"
-    "space-l  space-m  space-r"
-    "space-l  download space-r"
-    "space-l  space    space-r"
-    
-    ;
-    grid-template-columns: 0.5fr 1fr 0.5fr;
-    grid-template-rows: 0.3fr 0.5fr 1fr 0.5fr 1fr 0.9fr;
-    }
-     .title
-    {
-           font-size:clamp(0.55rem, 1.5vw, 2rem) ;
-    }
-    .btn_border_reveal
-    {
-        font-size:clamp(0.5rem, 1vw, 1rem) ;
-    }
-}
-/* =========================================================
-   VERY SMALL PHONES
-   <= 360px
-========================================================= */
-
-@media screen and (max-width: 360px) 
-{
-     .Resume
-    {
-      /* background-color: dodgerblue; */
-         height: 100%;
-         
-    }
-     .title
-    {
-           font-size:clamp(0.5rem, 1.5vw, 2rem) ;
-    }
- 
+.btn_border_reveal:hover { filter: brightness(1.12); }
+.btn_border_reveal:active { transform: scale(0.98); }
+@media (max-width: 420px) {
+  .Resume { flex-direction: column; padding: 2.5rem 1rem; }
+  .view, .download, .btn_border_reveal { width: min(100%, 260px); }
 }

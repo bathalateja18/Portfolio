@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import style from './about.module.css'
-import myPic from '/Users/batha/Desktop/Portfolio/public/LinkidenPic.jpeg'
+const myPic = '/LinkidenPic.jpeg'
 import { ArrowUpOutlined } from '@ant-design/icons'
 
 const About = () => {
@@ -32,7 +32,7 @@ const About = () => {
   }
 
   return (
-    <section id="About" ref={aboutRef} className={style.about}>
+    <section ref={aboutRef} className={style.about}>
       <div className={style.aboutHead}>
         <h1>About Me</h1>
       </div>

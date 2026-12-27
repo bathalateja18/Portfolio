@@ -17,7 +17,7 @@
 }
 
 .titleText {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-size:clamp(1.6rem, 1.7vw, 2.7rem) ;
   font-weight: 700;
   color: var(--text-heading);
   margin-top: 0;
@@ -148,14 +148,14 @@
 
 @media screen and (max-width: 1024px) {
   .contactSection {
-    background-color: #16a34a;
+    /* background-color: #16a34a; */
     padding: 30px 16px 16px 16px;
   }
 }
 
 @media screen and (max-width: 768px) {
   .contactSection {
-    background-color: darkturquoise;
+    /* background-color: darkturquoise; */
     padding: 24px 16px 16px 16px;
   }
 
@@ -166,13 +166,13 @@
 
 @media screen and (max-width: 510px) {
   .contactSection {
-    background-color: deeppink;
+    /* background-color: deeppink; */
   }
 }
 
 @media screen and (max-width: 360px) {
   .contactSection {
-    background-color: gold;
+    /* background-color: gold; */
     padding: 16px 12px 12px 12px;
   }
 }

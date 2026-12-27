@@ -1,153 +1,46 @@
-/* ! light mode */
 .about {
-  width: 100%;
-  height: 65vh;
-  background-color: var(--bg-primary);
   position: relative;
-  /* CHANGED: overflow must NOT be hidden for scroll-triggering to work */
-  overflow: visible; 
-}
-
-.aboutHead {
   width: 100%;
-  height: 12vh;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  padding: clamp(3rem, 5vw, 4.75rem) clamp(1rem, 5vw, 5rem) 2rem;
+  background: var(--bg-primary);
 }
-
-.aboutHead h1 {
-  color: var(--text-heading);
-  font-size: clamp(1.5rem, 2vw, 2.5rem);
-}
-
+.aboutHead { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); text-align: center; }
+.aboutHead h1 { margin: 0; color: var(--text-heading); font-size: clamp(1.55rem, 2.5vw, 2.35rem); }
 .aboutBody {
-  width: 100%;
-  height: 40vh;
-  display: flex;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1.7fr);
   align-items: center;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
+  gap: clamp(2rem, 5vw, 4rem);
 }
-
-.aboutpic {
-  flex: 0 1 30%;
-  height: 80%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
+.aboutpic { display: flex; align-items: center; justify-content: center; }
 .aboutpic img {
-  width: min(150px, 80%);
-  aspect-ratio: 1 / 1;
+  width: clamp(150px, 18vw, 220px);
+  aspect-ratio: 1;
+  border: 4px solid var(--highlight-color);
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  transition: transform 180ms ease;
 }
-
-.aboutpic img:hover {
-  transform: scale(1.02);
-  box-shadow: 0px 0px 3px 2px blueviolet, 0px 0px 3px 2px blueviolet;
-}
-
-.aboutData {
-  flex: 1 1 50%;
-  min-width: 270px;
-  height: 80%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.aboutData > p {
-  color: var(--text-primary);
-  font-size: clamp(0.9rem, 1.2vw, 1.2rem);
-  line-height: 1.6;
-  text-align: justify;
-}
-
-b {
-  color: rgb(255, 215, 0);
-}
-
-.dummy {
-  flex: 0 1 10%;
-  height: 80%;
-}
-
-.aboutFooter {
-  width: 99%;
-  height: 10vh;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end; /* Aligns button to the right side of footer */
-  padding-right: 2rem;
-}
-
-/* Base style when button is inside the About section */
+.aboutpic img:hover { transform: scale(1.035); }
+.aboutData { min-width: 0; }
+.aboutData > p { margin: 0; color: var(--text-primary); font-size: clamp(0.95rem, 1.15vw, 1.08rem); line-height: 1.8; text-align: left; }
+.aboutData b { color: var(--highlight-color); }
+.dummy { display: none; }
+.aboutFooter { width: 100%; display: flex; justify-content: flex-end; padding-top: 1rem; }
 .scroll_top {
-  position: relative;
-  background-color: var(--headerNameSpan, #1a1a1a);
-  /* color: #fff; */
-  padding: 1.8rem;
-  border: 1px solid #00f2fe;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 1px solid #00f2fe; border-radius: 50%;
+  background: var(--headerNameSpan); color: #102033; cursor: pointer;
+}
+.scroll_top:active { transform: scale(0.95); }
+.fixed_btn { position: fixed !important; right: 1.5rem !important; bottom: 1.5rem !important; z-index: 999 !important; box-shadow: 0 4px 12px rgb(0 0 0 / 30%); }
+@media (max-width: 760px) {
+  .about { padding: 3rem 1rem 1.5rem; }
+  .aboutBody { grid-template-columns: 1fr; gap: 1.5rem; max-width: 650px; }
+  .aboutData > p { text-align: left; font-size: 0.95rem; line-height: 1.7; }
 }
 
-.scroll_top:active {
-  transform: scale(0.95);
-}
-
-/* Applied when the top of About section scrolls up to 0px */
-.fixed_btn {
-  position: fixed !important;
-  bottom: 2rem !important;
-  right: 2rem !important; /* Changed from left: 2rem to right: 2rem */
-  left: auto !important;  /* Clears any inherited left property */
-  z-index: 9999 !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Responsive Styles */
-@media (max-width: 768px) {
-  .about {
-    height: auto;
-  }
-
-  .aboutHead {
-    height: 10vh;
-  }
-
-  .aboutBody {
-    height: auto;
-    flex-direction: column;
-    padding: 1rem;
-  }
-
-  .aboutpic {
-    width: 100%;
-    height: auto;
-  }
-
-  .aboutData {
-    width: 85%;
-    height: 100%;
-  }
-
-  .aboutData p {
-    font-size: 0.85rem;
-    line-height: 1.3rem;
-  }
-
-  .aboutFooter {
-    height: auto;
-    padding: 1rem 0;
-  }
-}
+.title h1 { margin: 0; }

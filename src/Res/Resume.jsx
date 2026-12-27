@@ -1,6 +1,5 @@
-import reaact from 'react'
 import style from '../Res/resume.module.css'
-import MyResumePDF from '/Users/batha/Desktop/Portfolio/public/Teja_Bathala_Software_Engineer.pdf'
+const MyResumePDF = '/Teja_Bathala_Software_Engineer.pdf'
 
 let Resume = () => {
   const fileName = "Teja_Bathala_Resume.pdf";
@@ -21,15 +20,15 @@ let Resume = () => {
 
     return(
         <>  
-        <div id='Resume'   class={style.Resume}>
-            <div class={style.title}>
+        <div className={style.Resume}>
+            <div className={style.title}>
                 <h1>Resume</h1>
             </div>
-            <div class={style.view}>
-                 <button class={style.btn_border_reveal} id={style.btn}  onClick={handleView} >  View Resume</button>
+            <div className={style.view}>
+                 <button className={style.btn_border_reveal} id={style.btn}  onClick={handleView} >  View Resume</button>
        </div>
-            <div class={style.download}>
-                     <button class={style.btn_border_reveal}  onClick={handleDownload} > Download Resume</button>
+            <div className={style.download}>
+                     <button className={style.btn_border_reveal}  onClick={handleDownload} > Download Resume</button>
                  </div>
         </div>
         </>

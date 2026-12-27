@@ -1,24 +1,23 @@
-import React from 'react'
-import Style from './header.module.css'
-import { useTheme } from '../ContextApi.jsx'
+import React from 'react';
+import styles from './header.module.css';
 
 const Hearder = () => {
-const { theme, toggleTheme } = useTheme();
-  let darkMode = theme === 'dark';
-//   console.log('Header',darkMode);
-  
+  const scrollTo = (id) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
   return (
-    <>
-    <section id={Style.header} >
-      <h1 id={Style.name}>Hello,<span > i'm Bathala Teja</span></h1>
-      <p id={Style.role}>Software Engineer | <span>Coding Enthusiast</span> </p>
-      <div id={Style.buttons}>
-        <button>View projects</button>
-        <button>Contact me</button>
+    <section className={styles.header}>
+      <h1 className={styles.name}>
+        Hello, <span className={styles.typedName}>Bathala Teja</span>
+        <span className={styles.typingCursor} aria-hidden="true" />
+      </h1>
+      <p className={styles.role}>Software Engineer <span>| Coding Enthusiast</span></p>
+      <div className={styles.buttons}>
+        <button onClick={() => scrollTo('Projects')}>View projects</button>
+        <button onClick={() => scrollTo('Contact')}>Contact me</button>
       </div>
     </section>
-    </>
-  )
-}
+  );
+};
 
-export default Hearder
+export default Hearder;
