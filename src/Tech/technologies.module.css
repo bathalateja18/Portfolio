@@ -1,231 +1,85 @@
-
-/* this is for dark theme */
-.main {
-    width: 100%; /* Use 100% instead of 100vw to prevent horizontal scrollbars */
-    min-height: 100vh;
-    box-sizing: border-box;
-    /* border: 2px solid turquoise; */
-    display: grid;
-
-    /* 5 columns defined in areas */
-    grid-template-areas: 
-        "space-l tech      tech     tech      space-r"
-        "space-l front_end back_end data_base space-r"
-        "space-l test  tools   message   space-r"
-        "space-l space1  space2   space3   space-r"
-        ;
-    /* 5 matching column tracks: left margin, 3 equal content columns, right margin */
-    grid-template-columns: 0.5fr 1fr 1fr 1fr 0.5fr; 
-    grid-template-rows: 0.5fr 2fr 2fr 0.2fr;
-    gap: 20px;
-    background-color: var(--bg-primary);
-   
-   
+.section {
+  width: 100%;
+  padding: clamp(3rem, 5vw, 4.75rem) clamp(1rem, 5vw, 5rem);
+  background: var(--bg-primary);
 }
-
-
-.technologies {
-    grid-area: tech;
-    /* border: 2px solid blue; */
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.sectionTitle {
+  margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--text-heading);
+  text-align: center;
+  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
 }
-.technologies h1,h2
-{
-    color:var(--text-heading);
+.categoryGrid {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
 }
-
-.frontEnd {
-    grid-area: front_end;
-    /* border: 2px solid blue; */
-    display: grid;
-    grid-template-areas: 
-    "title title title "
-    "space space1 space2 "
-    "space html css "
-    "space js react " 
-    "space space-l space-r" 
-    ;
-    grid-template-columns: 0.2fr 1fr 1fr;
-    grid-template-rows: 1fr 0.5fr 2fr 2fr ;
-   
-    background-color: var( --bg-cardPrimary);
-    border-radius: 10px;    
-}  
-.title
-{
-    grid-area: title;
-    align-self: center;
-    display: flex;
-    justify-content:center;
-    align-items: center;
-     /* border: 2px solid teal; */
-}
-.title h2{
-    color:var(--text-heading) ;
-  font-family: sans-serif;
-  font-weight: 600; 
-  size: 20px;
-  padding-bottom: 1rem;
- border-bottom: 2px solid goldenrod;
-}
-#html
-{
-    grid-area: html;
-}
-#css
-{
-    grid-area: css ;
-}
-#js
-{
-    grid-area: js;
-}
-#react
-{
-    grid-area:react ;
-    
-}
-.backEnd {
-    grid-area: back_end;
-    display: grid;
-    grid-template-areas: 
-    "title  title title "
-    "space java spring"
-    "space space-r space-l "
-    ;
-    grid-template-columns: 0.3fr 1fr 1fr;
-    grid-template-rows: 1fr 2fr 2fr ;
-    /* box-shadow: 0px 0px 5px 2px  rgb(250,250,250); */
-    background-color:var( --bg-cardPrimary);
-    border-radius: 10px;
-    row-gap: 2rem;
-}
-#java
-{
-    grid-area: java;
-}
-#spring
-{
-    grid-area: spring ;
-}
-
-.database {
-    grid-area: data_base;
-    /* border: 2px solid blue;  */
-    background-color:var( --bg-cardPrimary);
-    display: grid;
-    grid-template-areas: 
-     "title  title title "
-    "space space1 space2 "
-    "space mysql space-l "
-    "space space-r space-l ";
-     grid-template-columns: 0.3fr 1fr 1fr;
-    grid-template-rows: 1fr 0.5fr 2fr 2fr ;
-    border-radius: 10px;
-} 
-#mysql
-{
-    grid-area:mysql ;
-}
-
-.tools {
-    grid-area: tools;
-    /* border: 2px solid blue; */
-    background-color:var( --bg-cardPrimary);
-    display: grid;
-    grid-template-areas:  
-     "title  title title "
-     "space  space1 space2 "
-    "space github git"
-    "space space-r space-l ";
-     grid-template-columns: 0.3fr 1fr 1fr;
-    grid-template-rows: 1fr 0.3fr 2fr 2fr ;
-    border-radius: 10px;
-
-}
-#git
-{
-    grid-area: git;
-}
-#github
-{
-    grid-area:github ;
-}
-
-.hexagon_container {
-  width: 100px;
-  height: 115px;
+.categoryCard {
+  min-width: 0;
+  min-height: 275px;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  /* Optional gradient background / shadow styling */
-  background: linear-gradient(135deg,var( --bg-hexGonBg1),var( --bg-hexGonBg2));
-  /* Hexagonal clipping path */
-  clip-path: polygon(
-    50% 0%, 
-    100% 25%, 
-    100% 75%, 
-    50% 100%, 
-    0% 75%, 
-    0% 25%
-  );
-  transition: transform 0.3s ease;
+  justify-content: flex-start;
+  gap: 1.65rem;
+  background: var(--bg-cardPrimary);
+  border: 1px solid color-mix(in srgb, var(--text-heading) 18%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
-
-.hexagon_container:hover {
-  transform: scale(1.05);
+.categoryCard:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(0 0 0 / 18%); }
+.categoryTitle {
+  width: 100%;
+  margin: 0;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--highlight-color);
+  color: var(--text-heading);
+  text-align: center;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
 }
-
-.hexagon img {
-  width: 45px;
-  height: 45px;
+.technologyGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 1.3rem 0.75rem;
 }
-
-
-
- @media screen and (max-width:768px) {
-        .main
-        {
-            width: 100%; /* Use 100% instead of 100vw to prevent horizontal scrollbars */
-            height: 100%;
-            /* box-sizing: content-box; */
-            /* border: 2px solid turquoise; */
-            display: grid;
-            /* 5 columns defined in areas */
-            grid-template-areas: 
-                "space-l tech  tech tech    space-r"
-                "space-l space1 front_end space2 space-r"
-                "space-l space1 back_end  space2 space-r"
-                "space-l space1 data_base space2 space-r"
-                "space-l space1 tools     space2 space-r"
-                "space-l space1 space    space2 space-r";
-        
-            /* 5 matching column tracks: left margin, 3 equal content columns, right margin */
-            grid-template-columns: 0.5fr 0.5fr 2fr 0.5fr 0.5fr; 
-            grid-template-rows: 0.2fr 1fr 0.3fr 0.3fr 0.3fr 0.1fr;
-        }
-        .technologies
-        {
-            grid-area:tech ;
-           
-        }
-        .frontEnd
-        {
-            grid-area: front_end ;
-        }
-        .backEnd
-        {
-            grid-area:back_end ;
-        }
-        .database
-        {
-            grid-area: data_base ;
-        }
-        .tools
-        {
-            grid-area: tools;
-        }
-        
-    }
+.technologyItem {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.hexagon {
+  width: 82px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--bg-hexGonBg1), var(--bg-hexGonBg2));
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  transition: transform 180ms ease;
+}
+.technologyItem:hover .hexagon { transform: scale(1.08); }
+.hexagon img { width: 48px; height: 48px; object-fit: contain; }
+@media (max-width: 1050px) {
+  .categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 800px; }
+  .categoryCard { min-height: 260px; }
+}
+@media (max-width: 560px) {
+  .section { padding: 3rem 1rem; }
+  .categoryGrid { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
+  .categoryCard { min-height: 0; padding: 1.35rem; }
+  .hexagon { width: 76px; height: 84px; }
+  .hexagon img { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .categoryCard, .hexagon { transition: none; }
+}

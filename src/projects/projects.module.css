@@ -1,352 +1,132 @@
-.Projects
-{
-    width: 99vw;
-    height: 100%;
-   background-color: var(--bg-primary);
-    display: grid;
-    grid-template-areas: 
-    "space-l title space-r"
-    "space-l project1 space-r"
-    "space-l project2 space-r"
-    "space-l space space-r";
-    row-gap: 2rem;
-    grid-template-columns: 1fr 2fr 1fr;
-    grid-template-rows: 0.9fr 3fr 3fr 0.1fr;
-    /* border: 2px solid yellow; */
+.section {
+  width: 100%;
+  padding: clamp(3rem, 5vw, 4.75rem) clamp(1rem, 5vw, 5rem);
+  background: var(--bg-primary);
 }
-
-.title
-{
-    /* border: 2px solid blue; */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    grid-area:title ;
-    color: var(--text-heading);
+.sectionTitle {
+  margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--text-heading);
+  text-align: center;
+  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
 }
-.project1
-{
-      /* border: 2px solid blue; */
-      grid-area:project1 ;
-      display: grid;
-      grid-template-areas:  
-      "space-l image info space-r";
-      grid-template-columns: 0.1fr 1.5fr 2fr 0.1fr;
-      grid-template-rows: 1fr;
-      background-color: var(--bg-cardPrimary);
-      height: 100%;
-      border-radius: 10px;
-
+.projectCard {
+  width: min(100%, 1120px);
+  min-height: 360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.4fr);
+  overflow: hidden;
+  background: var(--bg-cardPrimary);
+  border: 1px solid color-mix(in srgb, var(--text-heading) 18%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 14%);
 }
-.project2
-{
-      /* border: 2px solid blue; */
-      grid-area:project2 ;
-      display: grid;
-      grid-template-areas:  
-      "image info";
-      grid-template-columns: 1.5fr 2fr;
-      grid-template-rows: 1fr;
-      background-color: var(--bg-cardPrimary);
-           border-radius: 10px;
-
+.projectImage {
+  position: relative;
+  min-height: 360px;
+  background: var(--bg-headerPrimary);
 }
-.peojectimage
-{
-    grid-area:image ;
-    display: flex;
-    align-items: center;
-    /* border: 2px solid blue; */
+.projectImage {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: radial-gradient(circle at 25% 20%, #164e63, #172554 62%, #0f172a);
 }
-.peojectimage img{
-    width: 98%;
-    height: 95%;
-    border-radius: 20px;
+.previewWindow {
+  width: min(100%, 330px);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 12px;
+  background: #f8fafc;
+  box-shadow: 0 18px 45px rgb(0 0 0 / 28%);
 }
-.peojectinfo
-{
-    grid-area:info ;
-    /* border: 2px solid blue; */
-    display: grid;
-    grid-template-areas: 
-    "space-l space1 space-r"
-    "space-l nav space-r"
-    "space-l title space-r"
-    "space-l description space-r"
-    "space-l technology space-r"
-    "space-l features space-r"
-    "space-l links space-r"
-    "space-l space2 space-r"
-    ;
-    grid-template-columns: 0.06fr 2fr 0.06fr;
-    grid-template-rows:0.05fr 0.15fr 0.4fr 0.4fr  1fr 0.1fr 0.8fr 0.01fr;
+.previewTop { display: flex; gap: 6px; padding: 10px 12px; background: #e2e8f0; }
+.previewTop span { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+.previewContent { padding: 1.2rem; color: #0f172a; text-align: center; }
+.previewEyebrow { display: block; color: #0f766e; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.14em; }
+.previewContent strong { display: block; margin-top: 0.4rem; font-size: 1.1rem; }
+.scoreRing {
+  width: 105px; height: 105px; margin: 1rem auto;
+  display: grid; place-content: center;
+  border: 9px solid #14b8a6; border-right-color: #cbd5e1;
+  border-radius: 50%; color: #0f766e; font-size: 1.6rem; font-weight: 800;
 }
-.navBar
-{
-    grid-area: nav ;
-    /* border: 2px solid white; */
-    display: grid;
-    grid-template-areas: 
-     "space-l space1  space2 space3 space-r"
-    "space-l featured  space development space-r"
-    "space-l spaceA  spaceB spaceC space-r";
-    grid-template-columns: 0.2fr 1fr 1.5fr 1.4fr 0.2fr;
-    grid-template-rows: 0.3fr 0.5fr 0.2fr;
+.scoreRing small { display: inline; font-size: 0.75rem; }
+.previewBars { display: grid; gap: 7px; }
+.previewBars i { height: 7px; border-radius: 8px; background: linear-gradient(90deg, #0f766e 70%, #dbeafe 70%); }
+.previewBars i:nth-child(2) { background: linear-gradient(90deg, #0f766e 55%, #dbeafe 55%); }
+.previewBars i:nth-child(3) { background: linear-gradient(90deg, #0f766e 82%, #dbeafe 82%); }
+.imageLabel {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  color: white;
+  background: rgb(0 0 0 / 65%);
+  font-weight: 650;
 }
-.feature
-{
-    grid-area: featured;
-    background-color:var(--featured-bg-color);
-    color: var( --featured-text-color);
-
-    /* border: 2px solid red; */
-    border-radius: 10px;
-   
-    padding: 5px;
+.projectInfo {
+  min-width: 0;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
 }
-.Development
-{
-    grid-area: development;
-     background-color:var(--highlight-color);
-    color: blueviolet;
-    /* border: 2px solid red; */
-    border-radius: 10px;
-     padding: 4px;
+.badges { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.featureBadge, .statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 650;
 }
-.projectTitle
-{
-    grid-area: title ;
-     /* border: 2px solid white; */
-    color: var( --text-primary);
+.featureBadge { color: var(--featured-text-color); background: var(--featured-bg-color); }
+.statusBadge { color: var(--text-primary); background: color-mix(in srgb, var(--text-heading) 15%, transparent); }
+.projectInfo h2 { margin: 0; color: var(--text-heading); font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
+.description { margin: 0; color: var(--project-text-color); font-size: 0.98rem; line-height: 1.7; }
+.technologyList { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.technology {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  color: var(--project-text-color);
+  background: color-mix(in srgb, var(--text-heading) 9%, transparent);
+  font-size: 0.82rem;
 }
-.projectTitle h2{
-     color: var( --text-primary);
+.technology img { width: 21px; height: 21px; object-fit: contain; }
+.geminiMark { color: #8ab4f8; font-size: 1.3rem; }
+.features { display: flex; flex-wrap: wrap; gap: 0.8rem 1.15rem; }
+.features span { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--project-text-color); font-size: 0.84rem; }
+.features svg { color: var(--text-heading); }
+.projectLinks { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: auto; }
+.projectLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  color: white;
+  background: var(--button-bg);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
-.projectDescription
-{
-    grid-area:description  ;
-     /* border: 2px solid white; */
-     color: var(--project-text-color);
-     
+.projectLinks a:hover { filter: brightness(1.12); }
+@media (max-width: 760px) {
+  .section { padding: 3rem 1rem; }
+  .projectCard { grid-template-columns: 1fr; max-width: 620px; }
+  .projectImage { min-height: 270px; }
 }
-.projectTechnologies
-{
-    grid-area: technology ;
-     /* border: 2px solid rebeccapurple; */
-    display: grid;
-    grid-template-areas:
-    "space-l  space2  space3  space4  space5  space-r"
-    "space-l  react   java    spring  gemini  space-r"
-    "space-l  A        B        C       D  space-r"
-    "space-l  sql     space  space  space  space-r"
-    ;
-    grid-template-columns: 0.3fr 1fr 1fr 1fr 1fr 0.2fr;
-    grid-template-rows: 0.4fr 0.8fr 0.3fr 0.8fr  ;
-   
-  /* background: linear-gradient(135deg,var( --bg-hexGonBg1),var( --bg-hexGonBg2)); */
-  
-}
-.React
-{
-    grid-area:react ;
-}
-.java
-{
-     grid-area:java ;
-}
-.spring
-{
- grid-area:spring ;
-}
-.gemeni{
- grid-area:gemini
-}
-.sql
-{
-grid-area:sql ; 
-}
-.projectTechnologies img{
-    width: 25px;
-    height: 25px;
-}
-
-.projectFeatures {
-    grid-area: features;
-    display: grid;
-    grid-template-areas: 
-        " chat     response "
-        " image    student  ";
-    
-    
-    grid-template-columns:   0.6fr  0.6fr;
-    grid-template-rows: auto auto; 
-    gap: 0.2rem; /* Adds spacing between items */
-    align-items: center;
-    color: dodgerblue;
-     /* border: 2px solid white; */
-}
-
-/* Ensure child items allow text to wrap or shrink */
-.projectFeatures > div {
-    text-align: center;
-}
-
-.AI_Chat {
-    grid-area: chat;
-}
-.Image_Support {
-    grid-area: image;
-}
-.Responsive_Ui {
-    grid-area: response;
-}
-.Student_Focused {
-    grid-area: student;
-}
-.projectLinks
-{
-     grid-area:links  ;
-     /* border: 2px solid white; */
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-}
-.github button
-{
-    border-radius: 20px;
-    border-color: black;
-    background-color: black;
-    color: white;
-    font-size: 15px;
-    padding: 8px;
-}
-.deploymentlink button{
-    border-radius: 20px;
-    border-color: lightskyblue;
-    background-color: lightskyblue;
-    color: white;
-    font-size: 15px;
-    padding: 8px;
-
-}
-
-@media screen and (max-width:756px){
-    .Projects
-{
-    width: 100%;
-    height: 100%;
-   background-color: var(--bg-primary);
-    display: grid;
-    grid-template-areas: 
-    "space-l title space-r"
-    "space-l project1 space-r"
-    "space-l project2 space-r"
-    "space-l space space-r";
-    row-gap: 2rem;
-    grid-template-columns: 1fr 2fr 1fr;
-    grid-template-rows: 0.9fr 2fr 2fr 0.1fr;
-    /* border: 2px solid yellow; */
-} .peojectinfo
-{
-    grid-area:info ;
-    /* border: 2px solid blue; */
-    display: grid;
-    grid-template-areas: 
-    "space-l space1 space-r"
-    "space-l nav space-r"
-    "space-l title space-r"
-    "space-l description space-r"
-    "space-l technology space-r"
-    "space-l features space-r"
-    "space-l links space-r"
-    "space-l space2 space-r"
-    ;
-    grid-template-columns: 0.06fr 2fr 0.06fr;
-    grid-template-rows:0.05fr 0.15fr 0.3fr 0.3fr  0.7fr 0.1fr 0.8fr 0.01fr;
-    /* border: 2px solid white; */
-}
-.projectTechnologies
-{
-    grid-area: technology ;
-     /* border: 2px solid rebeccapurple; */
-    display: grid;
-    grid-template-areas:
-    "space-l  space2  space3  space4  space5  space-r"
-    "space-l  react   java    spring  gemini  space-r"
-    "space-l  A        B        C       D  space-r"
-    "space-l  sql     space  space  space  space-r"
-    ;
-    grid-template-columns: 0.3fr 1fr 1fr 1fr 1fr 0.2fr;
-    grid-template-rows: 0.2fr 0.5fr 0.03fr 0.1fr  ;
-   
-  /* background: linear-gradient(135deg,var( --bg-hexGonBg1),var( --bg-hexGonBg2)); */
-  
-}
-.projectLinks
-{
-     grid-area:links  ;
-     /* border: 2px solid white; */
-    display: grid;
-    grid-template-areas:
-    "github"
-    "deployment";
-    align-items: center;
-    justify-content: space-evenly;
-}
-.github button
-{
-    border-radius: 20px;
-    border-color: black;
-    background-color: black;
-    color: white;
-    font-size: 15px;
-    /* padding: 8px; */
-}
-.deploymentlink button{
-    border-radius: 20px;
-    border-color: lightskyblue;
-    background-color: lightskyblue;
-    color: white;
-    font-size: 15px;
-    padding: 8px;
-
-}
-.navBar
-{
-    grid-area: nav ;
-    /* border: 2px solid white; */
-    display: grid;
-    grid-template-areas: 
-     "space-l space1  space2 space3 space-r"
-    "space-l featured  space development space-r"
-    "space-l spaceA  spaceB spaceC space-r";
-    grid-template-columns: 0.1fr 0fr 0fr 2fr 0.1fr;
-    grid-template-rows: 0.2fr 0.5fr 0.2fr;
-}
-.feature
-{
-    grid-area: featured;
-    background-color:var(--featured-bg-color);
-    color: var( --featured-text-color);
-
-    /* border: 2px solid red; */
-    font-size: 12px;
-    border-radius: 10px;
-    display: none;
-   
-    /* padding: 5px; */
-}
-.Development
-{
-    grid-area: development;
-     background-color:var(--highlight-color);
-    color: blueviolet;
-    /* border: 2px solid red; */
-    border-radius: 10px;
-     padding: 4px;
-}
-
-
-  
-    
+@media (max-width: 430px) {
+  .projectInfo { padding: 1.15rem; gap: 0.9rem; }
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .features span { font-size: 0.78rem; }
 }

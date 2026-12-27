@@ -1,24 +1,27 @@
-/* Container for centering the entire section on a dark background */
+/* =========================================================
+   BASE STYLES (Desktop / Default)
+========================================================= */
+
 .contactSection {
+  width: 100%;
+  min-height: auto; /* Removes forced 100vh full-screen height */
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100vh;
+  justify-content: flex-start; /* Aligns content cleanly top-to-bottom */
+  padding: 40px 20px 20px 20px; /* Reduced bottom padding */
   background-color: var(--bg-primary);
-  color: var( --text-primary);
+  color: var(--text-primary);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  padding: 40px 20px;
   box-sizing: border-box;
-  /* border: 2px solid red; */
-  width: 99%;
 }
 
 .titleText {
-  font-size: 2.5rem;
+    font-size:clamp(1.6rem, 1.7vw, 2.7rem) ;
   font-weight: 700;
-  color: var( --text-heading);
-  margin-bottom: 20px;
+  color: var(--text-heading);
+  margin-top: 0;
+  margin-bottom: 10px; /* Reduced gap below heading */
   text-align: center;
 }
 
@@ -26,71 +29,60 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 30px;
+  gap: 6px;
+  margin-bottom: 20px; /* Reduced gap between info text and form */
   text-align: center;
 }
 
 .infoItem {
-  font-size: 1.1rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
   margin: 0;
 }
 
 .highlightText {
-
-  color:var( --contact-info-color);
-  
+  color: var(--contact-info-color);
 }
 
-/* Form container card */
+/* Outer Form Wrapper */
 .formCard {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Inner Form Container */
+.formGrid {
   background-color: #ffffff;
-  border-radius: 12px;
-  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 28px; /* Compact padding inside form card */
   width: 100%;
   max-width: 520px;
+  border-radius: 12px;
   box-sizing: border-box;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-/* Grid Layout using grid-template-areas */
-.formGrid {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "name"
-    "email"
-    "message"
-    "button";
-}
-
-.nameArea {
-  grid-area: name;
-}
-
-.emailArea {
-  grid-area: email;
-}
-
+.nameArea,
+.emailArea,
 .messageArea {
-  grid-area: message;
+  width: 100%;
 }
 
 .buttonArea {
-  grid-area: button;
   display: flex;
   justify-content: center;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
-/* Shared input styling */
+/* Shared Input & Field Styling */
 .inputField {
   width: 100%;
   background-color: #e8f0fe;
   border: 2px solid #38bdf8;
   border-radius: 8px;
-  padding: 16px;
+  padding: 14px;
   font-size: 1rem;
   color: #4b5563;
   outline: none;
@@ -108,18 +100,18 @@
 }
 
 .textareaField {
-  min-height: 140px;
+  min-height: 120px;
   resize: vertical;
 }
 
-/* Button styling matching the image */
+/* Button Styling */
 .submitButton {
-  background-color:var(--button-bg);
+  background-color: var(--button-bg);
   border: 1.5px solid #1e293b;
   border-radius: 8px;
   color: white;
-  padding: 12px 28px;
-  font-size: 1rem;
+  padding: 10px 24px;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.1s ease, background-color 0.2s ease;
@@ -137,7 +129,7 @@
 
 .statusMessage {
   text-align: center;
-  margin-top: 15px;
+  margin-top: 10px;
 }
 
 .success {
@@ -148,4 +140,39 @@
 .error {
   color: #dc2626;
   margin: 0;
+}
+
+/* =========================================================
+   MEDIA QUERIES (Spacing overrides)
+========================================================= */
+
+@media screen and (max-width: 1024px) {
+  .contactSection {
+    /* background-color: #16a34a; */
+    padding: 30px 16px 16px 16px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .contactSection {
+    /* background-color: darkturquoise; */
+    padding: 24px 16px 16px 16px;
+  }
+
+  .formGrid {
+    padding: 24px 20px;
+  }
+}
+
+@media screen and (max-width: 510px) {
+  .contactSection {
+    /* background-color: deeppink; */
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .contactSection {
+    /* background-color: gold; */
+    padding: 16px 12px 12px 12px;
+  }
 }
