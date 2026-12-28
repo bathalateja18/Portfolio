@@ -12,8 +12,18 @@ export default function Contact() {
     const formData = new FormData(e.target);
 
     // Reads access key from environment variable or direct fallback
-    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY || "7aecda41-d931-4568-bcb4-6c7aaaa31111"
-    formData.append("access_key", accessKey);
+   const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+
+if (!accessKey) {
+  setResponseMessage({
+    type: 'error',
+    text: 'Contact form configuration is missing.'
+  });
+  setIsSubmitting(false);
+  return;
+}
+
+formData.set("access_key", accessKey);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
