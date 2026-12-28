@@ -12,6 +12,7 @@ export default function Contact() {
     const formData = new FormData(e.target);
 
     // Reads access key from environment variable or direct fallback
+     // Reads access key from environment variable or direct fallback
    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
 if (!accessKey) {
@@ -23,7 +24,7 @@ if (!accessKey) {
   return;
 }
 
-formData.set("access_key", accessKey);
+formData.set("access_key", accessKey);;
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
