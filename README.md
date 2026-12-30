@@ -2,7 +2,7 @@
 
 A personal developer portfolio showcasing my technical skills, projects, and experience in software development.
 
-🌐 **Live Portfolio:** [View Portfolio]([YOUR_PORTFOLIO_URL](https://bathala-teja-portfolio.netlify.app/))
+🌐 **Live Portfolio:** [View Portfolio](https://bathala-teja-portfolio.netlify.app/)
 
 ## About
 
@@ -35,7 +35,7 @@ A career-focused application that helps users evaluate their resumes against job
 
 **Links:**
 - [Live Demo](https://ai-resume-analyser-phi.vercel.app/)
-- [GitHub Repository]([YOUR_AI_RESUME_ANALYZER_REPOSITORY_URL](https://github.com/bathalateja18/Ai-Resume-Analyser))
+- [GitHub Repository](https://github.com/bathalateja18/Ai-Resume-Analyser)
 
 ## Tech Stack
 
@@ -90,7 +90,7 @@ Feel free to connect with me!
 
 - **Email:** bathalateja150@gmail.com
 - **GitHub:** [bathalateja18](https://github.com/bathalateja18)
-- **Portfolio:** [Visit My Portfolio]([YOUR_PORTFOLIO_URL](https://bathala-teja-portfolio.netlify.app/))
+- **Portfolio:** [Visit My Portfolio](https://bathala-teja-portfolio.netlify.app/)
 
 ---
 
