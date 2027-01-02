@@ -11,7 +11,7 @@ let PrefessionalExperience = () => {
                 <div className={style.experience1}>
                    
                         <div className={style.role}>
-                            <h2>Software Engineer Intern</h2>
+                            <h2>Backend Development Intern </h2>
                         </div>
                         <div className={style.companyName1}>
                             <p><b>Mindeed Technologies and Services Pvt Ltd,Chennai</b> <span className={style.duration}>|  June 2025 - July 2025 </span> </p>

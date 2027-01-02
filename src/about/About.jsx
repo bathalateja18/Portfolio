@@ -41,12 +41,13 @@ const About = () => {
           <img src={myPic} alt="Profile" />
         </div>
         <div className={style.aboutData}>
-          <p>
-            I am a software engineer who thrives on solving complex problems and optimizing code performance. 
-            My core expertise is built around <b>Java, Spring Boot, Hibernate, SQL, and React.js</b>.
-            To ensure my technical foundation is rock-solid, I have been undergoing intensive upskilling in <b>Data Structures, Algorithms (DSA)</b>, and <b>System Design</b> through <b>Scaler</b>, where I even achieved a milestone of 100% problem-solving progress.
-            My practical engineering approach comes from my experience as a <b>Software Engineer Intern</b> at <b>MyLapay</b>. During this internship, I focused heavily on backend efficiency and data protection—successfully optimizing database queries to accelerate application performance and implementing critical server-side data masking to secure sensitive information like user credentials. I love bridging the gap between deep algorithmic thinking and real-world application impact.
-          </p>
+           
+<p>
+  I am an aspiring <b>Java Developer</b> passionate about building efficient, scalable, and reliable backend applications. My technical foundation includes <b>Core Java, Spring Boot, Hibernate, MySQL, REST APIs, and React.js</b>.
+  I continuously strengthen my problem-solving abilities through intensive practice in <b>Data Structures and Algorithms (DSA)</b> and <b>System Design</b> as part of my learning journey at <b>Scaler</b>, where I achieved 100% problem-solving progress.
+  My practical development experience comes from my internship at <b>Mindeed Technologies</b>, where I worked on backend development, database schema design, MySQL indexing, and query optimization, contributing to a 15% improvement in application performance. I also worked on securing payment workflows through sensitive data masking, API request encryption, and HMAC signature verification.
+  I enjoy solving challenging engineering problems and transforming technical concepts into practical software solutions.
+</p>
         </div>
         <div className={style.dummy}></div>
       </aside>
